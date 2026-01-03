@@ -1,0 +1,291 @@
+{
+  "=====================================================": "DATOS PERSONALES DEL PORTFOLIO - RELLENA ESTE ARCHIVO",
+  "=====================================================_": "Luego copia los valores a content.ts",
+
+  "hero": {
+    "_comentario": "Sección principal del Hero",
+    "greeting": "Hola, soy",
+    "name": "Pedro",
+    "brandTagline": "La mente creativa detrás de",
+    "title": "Full-Stack Developer",
+    "subtitle": "& Tech Architect",
+    "description": "Soy Pedro, el fundador de iconicospace. Transformo ideas en productos digitales premium, combinando código limpio con diseño excepcional para crear experiencias web únicas.",
+    "profileImage": "/profile.jpg",
+    "_nota_imagen": "Sube tu foto a la carpeta /public como profile.jpg"
+  },
+
+  "contacto": {
+    "_comentario": "Información de contacto y redes sociales",
+    "linkedin": "https://linkedin.com/in/TU_USUARIO",
+    "github": "https://github.com/TU_USUARIO",
+    "email": "contacto@iconicospace.com",
+    "twitter": "",
+    "instagram": ""
+  },
+
+  "skills": {
+    "_comentario": "Tus habilidades técnicas. Ring 1 = Core, Ring 2 = Secundarias, Ring 3 = Diferenciadoras",
+    "_nota": "Ajusta level (1-100), yearsExperience, y description para cada skill",
+
+    "ring1_core": [
+      {
+        "id": "fullstack",
+        "name": "Full-Stack",
+        "level": 95,
+        "yearsExperience": 6,
+        "description": "Dominio completo del ciclo de desarrollo, desde el diseño de arquitectura hasta el despliegue en producción."
+      },
+      {
+        "id": "react",
+        "name": "React",
+        "level": 92,
+        "yearsExperience": 5,
+        "description": "Desarrollo de SPAs y aplicaciones complejas. Hooks avanzados, Context API, optimización de rendimiento."
+      },
+      {
+        "id": "nextjs",
+        "name": "Next.js",
+        "level": 90,
+        "yearsExperience": 4,
+        "description": "Aplicaciones con Server-Side Rendering, Static Site Generation, API Routes y App Router."
+      },
+      {
+        "id": "typescript",
+        "name": "TypeScript",
+        "level": 94,
+        "yearsExperience": 5,
+        "description": "Tipado estricto, generics avanzados, decoradores y patrones de diseño."
+      },
+      {
+        "id": "nodejs",
+        "name": "Node.js",
+        "level": 91,
+        "yearsExperience": 6,
+        "description": "Desarrollo de APIs RESTful, microservicios, websockets y sistemas en tiempo real."
+      }
+    ],
+
+    "ring2_secondary": [
+      {
+        "id": "express",
+        "name": "Express",
+        "level": 88,
+        "yearsExperience": 5,
+        "description": "Arquitectura de APIs escalables, middlewares, autenticación JWT/OAuth."
+      },
+      {
+        "id": "sql",
+        "name": "SQL",
+        "level": 85,
+        "yearsExperience": 6,
+        "description": "Diseño de esquemas, queries complejas, optimización de índices."
+      },
+      {
+        "id": "postgresql",
+        "name": "PostgreSQL",
+        "level": 86,
+        "yearsExperience": 5,
+        "description": "Configuración avanzada, replicación, JSON/JSONB, extensiones."
+      },
+      {
+        "id": "aws",
+        "name": "AWS",
+        "level": 82,
+        "yearsExperience": 4,
+        "description": "EC2, S3, RDS, Lambda, CloudFront, Route53. Arquitecturas serverless."
+      },
+      {
+        "id": "docker",
+        "name": "Docker",
+        "level": 84,
+        "yearsExperience": 4,
+        "description": "Docker Compose, multi-stage builds, optimización de imágenes."
+      }
+    ],
+
+    "ring3_differentiators": [
+      {
+        "id": "security",
+        "name": "Ciberseguridad",
+        "level": 78,
+        "yearsExperience": 3,
+        "description": "OWASP Top 10, autenticación segura, encriptación, auditorías."
+      },
+      {
+        "id": "automation",
+        "name": "Automatización",
+        "level": 88,
+        "yearsExperience": 4,
+        "description": "CI/CD pipelines, GitHub Actions, testing automatizado."
+      },
+      {
+        "id": "ai",
+        "name": "IA / LLMs",
+        "level": 80,
+        "yearsExperience": 2,
+        "description": "Integración de OpenAI, Claude. Prompting avanzado, RAG."
+      },
+      {
+        "id": "uiux",
+        "name": "UI/UX",
+        "level": 82,
+        "yearsExperience": 5,
+        "description": "Diseño de interfaces intuitivas, sistemas de diseño, accesibilidad WCAG."
+      }
+    ]
+  },
+
+  "experiencia": {
+    "_comentario": "Tu trayectoria profesional y educativa",
+    "_tipos_validos": "work | project | education",
+
+    "items": [
+      {
+        "id": "current",
+        "date": "Actualidad",
+        "year": "2025",
+        "role": "Full-Stack Developer & Tech Lead",
+        "company": "Freelance / Proyectos Propios",
+        "type": "work",
+        "description": "Liderando el desarrollo de productos digitales completos, desde la arquitectura hasta el despliegue.",
+        "achievements": [
+          "Desarrollo de plataforma editorial SaaS con 500+ usuarios activos",
+          "Reducción del 60% en tiempo de carga mediante optimización",
+          "Implementación de CI/CD automatizado con GitHub Actions",
+          "Arquitectura serverless que redujo costes en un 40%"
+        ],
+        "technologies": ["React", "Next.js", "Node.js", "AWS", "Docker"]
+      },
+      {
+        "id": "job-2024",
+        "date": "Enero 2024",
+        "year": "2024",
+        "role": "Tech Lead",
+        "company": "Nombre Empresa",
+        "type": "work",
+        "description": "Descripción del puesto y responsabilidades.",
+        "achievements": ["Logro 1", "Logro 2", "Logro 3", "Logro 4"],
+        "technologies": ["Tech1", "Tech2", "Tech3"]
+      },
+      {
+        "id": "job-2023",
+        "date": "Marzo 2023",
+        "year": "2023",
+        "role": "Senior Full-Stack Developer",
+        "company": "Nombre Empresa",
+        "type": "work",
+        "description": "Descripción del puesto y responsabilidades.",
+        "achievements": ["Logro 1", "Logro 2", "Logro 3"],
+        "technologies": ["React", "Express", "MySQL", "Docker"]
+      },
+      {
+        "id": "education",
+        "date": "2018 - 2022",
+        "year": "2022",
+        "role": "Grado en Ingeniería Informática",
+        "company": "Nombre Universidad",
+        "type": "education",
+        "description": "Formación especializada en desarrollo de software.",
+        "achievements": [
+          "Especialización en X",
+          "Proyecto fin de grado: ...",
+          "Prácticas en empresa"
+        ],
+        "technologies": ["Java", "Python", "C++", "SQL"]
+      }
+    ]
+  },
+
+  "proyectos": {
+    "_comentario": "Tus proyectos destacados",
+    "_tamaños_validos": "large | medium | small",
+    "_categorias_validas": [
+      "Todos",
+      "Frontend",
+      "Backend",
+      "AWS",
+      "IA",
+      "Automatización"
+    ],
+    "_nota_imagenes": "Sube imágenes a /public/projects/",
+
+    "items": [
+      {
+        "id": "proyecto-1",
+        "title": "Nombre del Proyecto Principal",
+        "description": "Descripción corta que aparece en la card (1-2 líneas).",
+        "longDescription": "Descripción detallada que aparece en el modal. Explica el proyecto, tecnologías usadas, tu rol, etc.",
+        "image": "/projects/proyecto1-1.jpg",
+        "images": ["/projects/proyecto1-1.jpg", "/projects/proyecto1-2.jpg"],
+        "technologies": ["Next.js", "Node.js", "PostgreSQL", "AWS", "Stripe"],
+        "categories": ["Frontend", "Backend", "AWS"],
+        "size": "large",
+        "links": {
+          "demo": "https://url-demo.com",
+          "repo": "https://github.com/tu-repo",
+          "caseStudy": true
+        },
+        "caseStudy": {
+          "challenge": "¿Qué problema resolvía este proyecto?",
+          "solution": "¿Cómo lo solucionaste técnicamente?",
+          "results": [
+            "Resultado cuantificable 1",
+            "Resultado cuantificable 2",
+            "Resultado cuantificable 3"
+          ]
+        }
+      },
+      {
+        "id": "proyecto-2",
+        "title": "Segundo Proyecto",
+        "description": "Descripción corta del proyecto.",
+        "longDescription": "Descripción detallada del proyecto.",
+        "image": "/projects/proyecto2-1.jpg",
+        "images": ["/projects/proyecto2-1.jpg"],
+        "technologies": ["Python", "OpenAI", "FastAPI", "React"],
+        "categories": ["IA", "Backend"],
+        "size": "medium",
+        "links": {
+          "demo": "https://url-demo.com",
+          "repo": "https://github.com/tu-repo"
+        }
+      },
+      {
+        "id": "proyecto-3",
+        "title": "Tercer Proyecto",
+        "description": "Descripción corta.",
+        "longDescription": "Descripción detallada.",
+        "image": "/projects/proyecto3-1.jpg",
+        "images": ["/projects/proyecto3-1.jpg"],
+        "technologies": ["React", "Node.js"],
+        "categories": ["Frontend", "Backend"],
+        "size": "small",
+        "links": {
+          "repo": "https://github.com/tu-repo"
+        }
+      }
+    ]
+  },
+
+  "archivos_necesarios": {
+    "_comentario": "Lista de archivos que debes proporcionar",
+
+    "imagenes": {
+      "perfil": "/public/profile.jpg - Tu foto de perfil (cuadrada, mínimo 400x400px)",
+      "og_image": "/public/og-image.png - Imagen para compartir en redes (1200x630px)",
+      "favicon": "/public/favicon.svg - Ya existe, puedes personalizarlo"
+    },
+
+    "proyectos": {
+      "_nota": "Crea la carpeta /public/projects/ y sube las imágenes de cada proyecto",
+      "formato_recomendado": "JPG o WebP, 1200x800px aprox para mejor rendimiento"
+    }
+  },
+
+  "seo": {
+    "_comentario": "Datos para SEO y meta tags (ya configurados en index.html)",
+    "titulo": "iconicospace | Pedro - Full-Stack Developer & Tech Architect",
+    "descripcion": "Portfolio profesional de Pedro. Desarrollador Full-Stack especializado en React, Next.js, TypeScript, Node.js, AWS.",
+    "keywords": "iconicospace, Pedro, Full-Stack Developer, React, Next.js, TypeScript"
+  }
+}

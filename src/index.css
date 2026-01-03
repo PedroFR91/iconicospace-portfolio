@@ -1,0 +1,250 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: "Roboto", system-ui, -apple-system, Segoe UI, Inter, Arial,
+    sans-serif;
+
+  --bg: #0b0d10;
+  --bg-2: #07080a;
+  --surface: #141821;
+  --surface-2: #1c2330;
+  --border: #2a3444;
+
+  --text: #f5f7fa;
+  --text-muted: #9aa4b2;
+
+  --primary: #f7ad00;
+  --primary-hover: #ffbe2e;
+  --primary-deep: #d88a00;
+
+  --silver: #c9d1d9;
+  --silver-2: #aeb7c2;
+  --silver-deep: #6e7681;
+
+  --glass-bg: rgba(20, 24, 33, 0.55);
+  --glass-bg-strong: rgba(20, 24, 33, 0.72);
+  --glass-border: rgba(201, 209, 217, 0.18);
+  --glass-blur: 14px;
+
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --shadow-glow-primary: 0 0 38px rgba(247, 173, 0, 0.22);
+  --shadow-glow-silver: 0 0 34px rgba(201, 209, 217, 0.16);
+
+  --r-lg: 18px;
+  --r-xl: 26px;
+
+  --hero-grad: radial-gradient(
+      1200px 600px at 20% 15%,
+      rgba(247, 173, 0, 0.18),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 500px at 85% 30%,
+      rgba(201, 209, 217, 0.14),
+      transparent 55%
+    ),
+    linear-gradient(180deg, #07080a, #0b0d10);
+
+  --focus: 0 0 0 3px rgba(247, 173, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Glass utility */
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-soft);
+}
+
+.glass-strong {
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Focus visible */
+*:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-2);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--silver-deep);
+}
+
+/* Selection */
+::selection {
+  background: rgba(247, 173, 0, 0.3);
+  color: var(--text);
+}
+
+/* Text gradient utility */
+.text-gradient-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-silver {
+  background: linear-gradient(135deg, var(--silver), var(--silver-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glow effects */
+.glow-primary {
+  box-shadow: var(--shadow-glow-primary);
+}
+
+.glow-silver {
+  box-shadow: var(--shadow-glow-silver);
+}
+
+/* Section spacing */
+section {
+  position: relative;
+}
+
+/* Smooth image loading */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Link reset */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Button reset */
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* Input reset */
+input,
+textarea {
+  font-family: inherit;
+  border: none;
+  outline: none;
+  background: none;
+}
+
+/* ===================== ORBIT ANIMATIONS ===================== */
+/* Using CSS animations instead of JS intervals for performance */
+
+@keyframes orbit-rotate {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes counter-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes counter-rotate-reverse {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Ring animations - different speeds */
+.animate-orbit-slow {
+  animation: orbit-rotate 60s linear infinite;
+}
+
+.animate-orbit-medium {
+  animation: orbit-rotate 45s linear infinite;
+}
+
+.animate-orbit-fast {
+  animation: orbit-rotate 35s linear infinite;
+}
+
+/* Counter-rotation to keep chips upright */
+.animate-counter-orbit-slow {
+  animation: counter-rotate 60s linear infinite;
+}
+
+.animate-counter-orbit-medium {
+  animation: counter-rotate-reverse 45s linear infinite;
+}
+
+.animate-counter-orbit-fast {
+  animation: counter-rotate 35s linear infinite;
+}
