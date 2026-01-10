@@ -197,71 +197,152 @@
   },
 
   "proyectos": {
-    "_comentario": "Tus proyectos destacados",
+    "_comentario": "Proyectos del ecosistema iconicospace (excepto Editorial)",
     "_tamaños_validos": "large | medium | small",
     "_categorias_validas": [
       "Todos",
-      "Frontend",
-      "Backend",
-      "AWS",
+      "SaaS",
       "IA",
+      "Marketplace",
+      "Herramientas",
       "Automatización"
     ],
-    "_nota_imagenes": "Sube imágenes a /public/projects/",
+    "_nota": "Estos proyectos se cargan dinámicamente del ecosistema iconicospace",
 
     "items": [
       {
-        "id": "proyecto-1",
-        "title": "Nombre del Proyecto Principal",
-        "description": "Descripción corta que aparece en la card (1-2 líneas).",
-        "longDescription": "Descripción detallada que aparece en el modal. Explica el proyecto, tecnologías usadas, tu rol, etc.",
-        "image": "/projects/proyecto1-1.jpg",
-        "images": ["/projects/proyecto1-1.jpg", "/projects/proyecto1-2.jpg"],
-        "technologies": ["Next.js", "Node.js", "PostgreSQL", "AWS", "Stripe"],
-        "categories": ["Frontend", "Backend", "AWS"],
+        "id": "libros-infantiles-ia",
+        "title": "Libros Infantiles IA",
+        "description": "Genera cuentos personalizados con IA donde tu hijo es el protagonista. Ilustraciones únicas generadas por DALL-E.",
+        "longDescription": "Plataforma SaaS que permite crear cuentos infantiles personalizados usando inteligencia artificial. Los padres suben una foto de su hijo, eligen el tema y estilo, y la IA genera un cuento completo con ilustraciones únicas. Incluye sistema de créditos, exportación a PDF y servicio de impresión.",
+        "image": "/projects/libros-ia.jpg",
+        "images": ["/projects/libros-ia.jpg", "/projects/libros-ia-2.jpg"],
+        "technologies": [
+          "Next.js 14",
+          "OpenAI GPT-4",
+          "DALL-E 3",
+          "Prisma",
+          "PostgreSQL",
+          "Stripe",
+          "NextAuth"
+        ],
+        "categories": ["SaaS", "IA"],
         "size": "large",
+        "status": "live",
         "links": {
-          "demo": "https://url-demo.com",
-          "repo": "https://github.com/tu-repo",
+          "demo": "https://libros.iconicospace.com",
           "caseStudy": true
         },
         "caseStudy": {
-          "challenge": "¿Qué problema resolvía este proyecto?",
-          "solution": "¿Cómo lo solucionaste técnicamente?",
+          "challenge": "Los padres querían cuentos personalizados para sus hijos pero la creación manual era costosa y lenta.",
+          "solution": "IA generativa para crear historias y ilustraciones únicas en minutos, con sistema de créditos y exportación profesional.",
           "results": [
-            "Resultado cuantificable 1",
-            "Resultado cuantificable 2",
-            "Resultado cuantificable 3"
+            "Generación de libro completo en menos de 3 minutos",
+            "Sistema de créditos con Stripe integrado",
+            "Más de 500 libros generados en el primer mes"
           ]
         }
       },
       {
-        "id": "proyecto-2",
-        "title": "Segundo Proyecto",
-        "description": "Descripción corta del proyecto.",
-        "longDescription": "Descripción detallada del proyecto.",
-        "image": "/projects/proyecto2-1.jpg",
-        "images": ["/projects/proyecto2-1.jpg"],
-        "technologies": ["Python", "OpenAI", "FastAPI", "React"],
-        "categories": ["IA", "Backend"],
-        "size": "medium",
+        "id": "factory",
+        "title": "App Factory",
+        "description": "Fábrica automatizada de aplicaciones SaaS. Evaluación de ideas con IA y generación de código completo.",
+        "longDescription": "Sistema de generación automatizada de aplicaciones web. Las ideas pasan por un pipeline de evaluación con IA que analiza viabilidad, genera SEO, marketing, código base y despliega automáticamente. Tablero Kanban para seguimiento visual del proceso.",
+        "image": "/projects/factory.jpg",
+        "images": ["/projects/factory.jpg"],
+        "technologies": [
+          "Next.js 14",
+          "OpenAI GPT-4",
+          "Docker",
+          "Caddy",
+          "Node.js",
+          "AWS"
+        ],
+        "categories": ["Automatización", "IA", "Herramientas"],
+        "size": "large",
+        "status": "live",
         "links": {
-          "demo": "https://url-demo.com",
-          "repo": "https://github.com/tu-repo"
+          "demo": "https://factory.iconicospace.com",
+          "caseStudy": true
+        },
+        "caseStudy": {
+          "challenge": "Validar y desarrollar ideas de apps de forma rápida sin perder calidad.",
+          "solution": "Pipeline automatizado: idea → evaluación IA → generación código → deploy automático.",
+          "results": [
+            "De idea a app desplegada en menos de 5 minutos",
+            "8 apps generadas y desplegadas automáticamente",
+            "Reducción del 90% en tiempo de MVP"
+          ]
         }
       },
       {
-        "id": "proyecto-3",
-        "title": "Tercer Proyecto",
-        "description": "Descripción corta.",
-        "longDescription": "Descripción detallada.",
-        "image": "/projects/proyecto3-1.jpg",
-        "images": ["/projects/proyecto3-1.jpg"],
-        "technologies": ["React", "Node.js"],
-        "categories": ["Frontend", "Backend"],
-        "size": "small",
+        "id": "ideas-platform",
+        "title": "iDeas Marketplace",
+        "description": "Marketplace de prompts de IA verificados. Compra y vende prompts con certificado de originalidad.",
+        "longDescription": "Plataforma de comercio de prompts para diferentes modelos de IA (GPT-4, DALL-E, Midjourney, Stable Diffusion). Cada prompt incluye ejemplos de resultados, verificación de originalidad y sistema de reviews. 70% comisión para creadores.",
+        "image": "/projects/ideas.jpg",
+        "images": ["/projects/ideas.jpg"],
+        "technologies": [
+          "Next.js 14",
+          "Tailwind CSS",
+          "Lucide React",
+          "Docker"
+        ],
+        "categories": ["Marketplace", "IA"],
+        "size": "medium",
+        "status": "live",
         "links": {
-          "repo": "https://github.com/tu-repo"
+          "demo": "https://ideas-platform.iconicospace.com"
+        }
+      },
+      {
+        "id": "brutal-landing",
+        "title": "Brutal Landing Generator",
+        "description": "Generador de landing pages con estilo brutalista. Plantillas modernas y código limpio.",
+        "longDescription": "Herramienta para crear landing pages con diseño brutalista moderno. Componentes predefinidos, temas personalizables y exportación de código React/Next.js listo para producción.",
+        "image": "/projects/brutal.jpg",
+        "images": ["/projects/brutal.jpg"],
+        "technologies": [
+          "Next.js 14",
+          "Tailwind CSS",
+          "shadcn/ui",
+          "TypeScript"
+        ],
+        "categories": ["Herramientas", "SaaS"],
+        "size": "medium",
+        "status": "live",
+        "links": {
+          "demo": "https://brutal.iconicospace.com"
+        }
+      },
+      {
+        "id": "agentia",
+        "title": "Agentia",
+        "description": "Plataforma de agentes IA autónomos. Crea y orquesta agentes para automatizar tareas complejas.",
+        "longDescription": "Sistema de creación y gestión de agentes de inteligencia artificial. Los usuarios pueden configurar agentes especializados, definir workflows y automatizar tareas empresariales complejas mediante orquestación de múltiples agentes.",
+        "image": "/projects/agentia.jpg",
+        "images": ["/projects/agentia.jpg"],
+        "technologies": ["Next.js 14", "OpenAI", "LangChain", "Docker"],
+        "categories": ["IA", "Automatización"],
+        "size": "small",
+        "status": "development",
+        "links": {
+          "demo": "https://agentia.iconicospace.com"
+        }
+      },
+      {
+        "id": "examina",
+        "title": "Examina",
+        "description": "Plataforma de exámenes con IA. Genera, corrige y analiza evaluaciones automáticamente.",
+        "longDescription": "Sistema de evaluación educativa potenciado por IA. Genera preguntas automáticamente, corrige respuestas abiertas con comprensión de contexto, y proporciona análisis detallados del rendimiento estudiantil.",
+        "image": "/projects/examina.jpg",
+        "images": ["/projects/examina.jpg"],
+        "technologies": ["Next.js 14", "OpenAI", "PostgreSQL", "Chart.js"],
+        "categories": ["IA", "SaaS"],
+        "size": "small",
+        "status": "development",
+        "links": {
+          "demo": "https://examina.iconicospace.com"
         }
       }
     ]

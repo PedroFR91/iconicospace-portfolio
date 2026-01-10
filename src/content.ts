@@ -369,157 +369,148 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    id: "editorial-platform",
-    title: "Plataforma Editorial SaaS",
+    id: "libros-infantiles-ia",
+    title: "Libros Infantiles IA",
     description:
-      "Sistema completo de gestión editorial con editor colaborativo, generación de PDFs y pasarela de pagos.",
+      "Genera cuentos personalizados con IA donde tu hijo es el protagonista. Ilustraciones únicas con DALL-E.",
     longDescription:
-      "Desarrollo integral de una plataforma que permite a profesionales del sector sanitario publicar y vender sus obras. Incluye editor de texto enriquecido, generación automática de certificados, sistema de pagos con Stripe y panel de administración.",
-    image: "/projects/editorial-1.jpg",
-    images: [
-      "/projects/editorial-1.jpg",
-      "/projects/editorial-2.jpg",
-      "/projects/editorial-3.jpg",
-    ],
+      "Plataforma SaaS que permite crear cuentos infantiles personalizados usando inteligencia artificial. Los padres suben una foto de su hijo, eligen el tema y estilo, y la IA genera un cuento completo con ilustraciones únicas. Sistema de créditos con Stripe, exportación a PDF profesional y servicio de impresión.",
+    image: "/projects/libros-ia.jpg",
+    images: ["/projects/libros-ia.jpg", "/projects/libros-ia-2.jpg"],
     technologies: [
-      "Next.js",
-      "Node.js",
+      "Next.js 14",
+      "OpenAI GPT-4",
+      "DALL-E 3",
+      "Prisma",
       "PostgreSQL",
-      "AWS",
       "Stripe",
-      "Docker",
+      "NextAuth",
     ],
-    categories: ["Frontend", "Backend", "AWS"],
+    categories: ["SaaS", "IA"],
     size: "large",
     links: {
-      demo: "https://demo.example.com",
+      demo: "https://libros.iconicospace.com",
       caseStudy: true,
     },
     caseStudy: {
       challenge:
-        "Crear una plataforma que simplifique el proceso de publicación para autores no técnicos, manteniendo estándares profesionales de calidad.",
+        "Los padres querían cuentos personalizados para sus hijos pero la creación manual era costosa y lenta.",
       solution:
-        "Desarrollé un sistema modular con editor WYSIWYG, generación automática de PDFs con plantillas personalizables, y un flujo de pago integrado que gestiona tanto compras puntuales como suscripciones.",
+        "IA generativa para crear historias y ilustraciones únicas en minutos, con sistema de créditos y exportación profesional.",
       results: [
-        "500+ usuarios activos en los primeros 6 meses",
-        "2000+ documentos generados",
-        "98% de satisfacción en encuestas",
-        "Tiempo de publicación reducido de días a minutos",
+        "Generación de libro completo en menos de 3 minutos",
+        "Sistema de créditos con Stripe integrado",
+        "Más de 500 libros generados en el primer mes",
       ],
     },
   },
   {
-    id: "ai-automation",
-    title: "Sistema de Automatización con IA",
+    id: "factory",
+    title: "App Factory",
     description:
-      "Herramienta que integra LLMs para automatizar procesos de análisis y generación de contenido.",
+      "Fábrica automatizada de aplicaciones SaaS. Evaluación de ideas con IA y generación de código completo.",
     longDescription:
-      "Plataforma que utiliza modelos de lenguaje para automatizar tareas repetitivas, análisis de documentos y generación de informes personalizados.",
-    image: "/projects/ai-1.jpg",
-    images: ["/projects/ai-1.jpg", "/projects/ai-2.jpg"],
-    technologies: ["Python", "OpenAI API", "FastAPI", "React", "Redis"],
-    categories: ["IA", "Backend", "Automatización"],
+      "Sistema de generación automatizada de aplicaciones web. Las ideas pasan por un pipeline de evaluación con IA que analiza viabilidad, genera SEO, marketing, código base y despliega automáticamente. Tablero Kanban para seguimiento visual del proceso.",
+    image: "/projects/factory.jpg",
+    images: ["/projects/factory.jpg", "/projects/factory-2.jpg"],
+    technologies: [
+      "Next.js 14",
+      "OpenAI GPT-4",
+      "Docker",
+      "Caddy",
+      "Node.js",
+      "AWS EC2",
+    ],
+    categories: ["Automatización", "IA", "Herramientas"],
+    size: "large",
+    links: {
+      demo: "https://factory.iconicospace.com",
+      caseStudy: true,
+    },
+    caseStudy: {
+      challenge:
+        "Validar y desarrollar ideas de apps de forma rápida sin perder calidad ni invertir semanas en cada MVP.",
+      solution:
+        "Pipeline automatizado con IA: idea → evaluación → generación código → deploy automático con Docker y Caddy.",
+      results: [
+        "De idea a app desplegada en menos de 5 minutos",
+        "8 apps generadas y desplegadas automáticamente",
+        "Reducción del 90% en tiempo de MVP",
+      ],
+    },
+  },
+  {
+    id: "ideas-platform",
+    title: "iDeas Marketplace",
+    description:
+      "Marketplace de prompts de IA verificados. Compra y vende prompts con certificado de originalidad.",
+    longDescription:
+      "Plataforma de comercio de prompts para diferentes modelos de IA (GPT-4, DALL-E, Midjourney, Stable Diffusion). Cada prompt incluye ejemplos de resultados, verificación de originalidad y sistema de reviews. 70% comisión para creadores.",
+    image: "/projects/ideas.jpg",
+    images: ["/projects/ideas.jpg"],
+    technologies: ["Next.js 14", "Tailwind CSS", "Lucide React", "Docker"],
+    categories: ["Marketplace", "IA"],
     size: "medium",
     links: {
-      demo: "https://demo.example.com",
-      repo: "https://github.com/example",
-      caseStudy: true,
-    },
-    caseStudy: {
-      challenge:
-        "Reducir el tiempo dedicado a tareas de análisis manual que consumían +20 horas semanales.",
-      solution:
-        "Implementé un pipeline de procesamiento con GPT-4 que analiza documentos, extrae información clave y genera informes estructurados automáticamente.",
-      results: [
-        "85% reducción en tiempo de procesamiento",
-        "Precisión del 94% en extracción de datos",
-        "ROI positivo en el primer mes",
-      ],
+      demo: "https://ideas-platform.iconicospace.com",
     },
   },
   {
-    id: "ecommerce",
-    title: "E-commerce Headless",
+    id: "brutal-landing",
+    title: "Brutal Landing Generator",
     description:
-      "Tienda online con arquitectura headless, CMS y optimización de conversión.",
+      "Generador de landing pages con estilo brutalista. Plantillas modernas y código limpio.",
     longDescription:
-      "E-commerce moderno con separación completa entre frontend y backend, permitiendo máxima flexibilidad y rendimiento.",
-    image: "/projects/ecommerce-1.jpg",
-    images: ["/projects/ecommerce-1.jpg", "/projects/ecommerce-2.jpg"],
-    technologies: ["Next.js", "Shopify API", "Tailwind", "Vercel"],
-    categories: ["Frontend", "Backend"],
+      "Herramienta para crear landing pages con diseño brutalista moderno. Componentes predefinidos, temas personalizables y exportación de código React/Next.js listo para producción.",
+    image: "/projects/brutal.jpg",
+    images: ["/projects/brutal.jpg"],
+    technologies: ["Next.js 14", "Tailwind CSS", "shadcn/ui", "TypeScript"],
+    categories: ["Herramientas", "SaaS"],
     size: "medium",
     links: {
-      demo: "https://demo.example.com",
+      demo: "https://brutal.iconicospace.com",
     },
   },
   {
-    id: "dashboard",
-    title: "Dashboard Analytics",
+    id: "agentia",
+    title: "Agentia",
     description:
-      "Panel de control con visualizaciones en tiempo real y reportes personalizados.",
+      "Plataforma de agentes IA autónomos. Crea y orquesta agentes para automatizar tareas complejas.",
     longDescription:
-      "Dashboard interactivo para visualización de KPIs, con gráficos dinámicos y exportación de informes.",
-    image: "/projects/dashboard-1.jpg",
-    images: ["/projects/dashboard-1.jpg"],
-    technologies: ["React", "D3.js", "Node.js", "MongoDB"],
-    categories: ["Frontend", "Backend"],
+      "Sistema de creación y gestión de agentes de inteligencia artificial. Los usuarios pueden configurar agentes especializados, definir workflows y automatizar tareas empresariales complejas mediante orquestación de múltiples agentes.",
+    image: "/projects/agentia.jpg",
+    images: ["/projects/agentia.jpg"],
+    technologies: ["Next.js 14", "OpenAI", "LangChain", "Docker"],
+    categories: ["IA", "Automatización"],
     size: "small",
     links: {
-      repo: "https://github.com/example",
+      demo: "https://agentia.iconicospace.com",
     },
   },
   {
-    id: "devops-infra",
-    title: "Infraestructura Cloud",
+    id: "examina",
+    title: "Examina",
     description:
-      "Arquitectura serverless en AWS con CI/CD automatizado y monitorización.",
+      "Plataforma de exámenes con IA. Genera, corrige y analiza evaluaciones automáticamente.",
     longDescription:
-      "Diseño e implementación de infraestructura cloud escalable con terraform, pipelines de despliegue y alertas.",
-    image: "/projects/devops-1.jpg",
-    images: ["/projects/devops-1.jpg"],
-    technologies: ["AWS", "Terraform", "Docker", "GitHub Actions"],
-    categories: ["AWS", "Automatización"],
+      "Sistema de evaluación educativa potenciado por IA. Genera preguntas automáticamente, corrige respuestas abiertas con comprensión de contexto, y proporciona análisis detallados del rendimiento estudiantil.",
+    image: "/projects/examina.jpg",
+    images: ["/projects/examina.jpg"],
+    technologies: ["Next.js 14", "OpenAI", "PostgreSQL", "Chart.js"],
+    categories: ["IA", "SaaS"],
     size: "small",
     links: {
-      caseStudy: true,
-    },
-    caseStudy: {
-      challenge:
-        "Migrar de infraestructura tradicional a cloud reduciendo costes y mejorando escalabilidad.",
-      solution:
-        "Arquitectura serverless con Lambda, API Gateway, y RDS con auto-scaling. CI/CD con GitHub Actions y monitorización con CloudWatch.",
-      results: [
-        "40% reducción en costes de infraestructura",
-        "Despliegues automáticos en <5 minutos",
-        "99.99% de disponibilidad",
-      ],
-    },
-  },
-  {
-    id: "mobile-app",
-    title: "App Móvil React Native",
-    description:
-      "Aplicación multiplataforma con funcionalidades offline y sincronización.",
-    longDescription:
-      "App móvil para iOS y Android con soporte offline, notificaciones push y sincronización en background.",
-    image: "/projects/mobile-1.jpg",
-    images: ["/projects/mobile-1.jpg"],
-    technologies: ["React Native", "TypeScript", "Firebase", "Redux"],
-    categories: ["Frontend"],
-    size: "small",
-    links: {
-      demo: "https://demo.example.com",
+      demo: "https://examina.iconicospace.com",
     },
   },
 ];
 
 export const projectCategories = [
   "Todos",
-  "Frontend",
-  "Backend",
-  "AWS",
+  "SaaS",
   "IA",
+  "Marketplace",
+  "Herramientas",
   "Automatización",
 ];
 
