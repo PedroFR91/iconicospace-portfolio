@@ -9,14 +9,12 @@ import {
   AlertCircle,
   LucideIcon,
 } from "lucide-react";
-import { useContent } from "../context/ContentContext";
+import { contactContent } from "../content";
 
 type FormStatus = "idle" | "submitting" | "success" | "error";
 
 export function Contact() {
   const [formStatus, setFormStatus] = useState<FormStatus>("idle");
-  const { content } = useContent();
-  const contactContent = content.contact;
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -63,7 +61,7 @@ export function Contact() {
   };
 
   return (
-    <section id='contact' className='py-24 relative'>
+    <section id='contact' className='overflow-x-clip py-24 relative'>
       <div className='max-w-5xl mx-auto px-6'>
         {/* Section Header */}
         <motion.div
@@ -226,12 +224,14 @@ export function Contact() {
                 Conecta conmigo
               </h3>
               <div className='space-y-4'>
+                {contactContent.social.linkedin && (
                 <SocialLink
                   href={contactContent.social.linkedin}
                   icon={Linkedin}
                   label='LinkedIn'
                   description='Conectemos profesionalmente'
                 />
+                )}
                 <SocialLink
                   href={contactContent.social.github}
                   icon={Github}
@@ -269,7 +269,7 @@ export function Contact() {
                 <span className='relative inline-flex rounded-full h-3 w-3 bg-green-500'></span>
               </span>
               <span className='text-sm font-medium text-green-400'>
-                Disponible para proyectos
+                Abierto a conversar
               </span>
             </motion.div>
           </motion.div>

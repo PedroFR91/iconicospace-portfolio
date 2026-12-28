@@ -6,7 +6,9 @@ import { navItems } from "../content";
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
+  const [activeSection, setActiveSection] = useState(
+    window.location.pathname.startsWith("/cv") ? "cv" : "home"
+  );
 
   useEffect(() => {
     const handleScroll = () => {
@@ -32,9 +34,15 @@ export function Navbar() {
 
   const handleNavClick = (href: string) => {
     setIsMobileMenuOpen(false);
+    if (href.startsWith("/")) {
+      window.location.assign(href);
+      return;
+    }
     const element = document.querySelector(href);
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
+    } else {
+      window.location.assign(`/${href}`);
     }
   };
 

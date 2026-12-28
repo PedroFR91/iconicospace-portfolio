@@ -1,29 +1,15 @@
-import { useState, useRef, useMemo } from "react";
+import { useState, useRef } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   ExternalLink,
   Github,
   X,
-  ChevronLeft,
-  ChevronRight,
 } from "lucide-react";
-import { projectCategories, type Project } from "../content";
-import { useContent } from "../context/ContentContext";
+import { projects, type Project } from "../content";
 
 export function Projects() {
-  const [activeFilter, setActiveFilter] = useState("Todos");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const prefersReducedMotion = useReducedMotion();
-  const { content } = useContent();
-  const projects = content.projects;
-
-  const filteredProjects = useMemo(
-    () =>
-      activeFilter === "Todos"
-        ? projects
-        : projects.filter((p) => p.categories.includes(activeFilter)),
-    [activeFilter, projects]
-  );
 
   return (
     <section id='projects' className='py-24 relative'>
@@ -36,43 +22,19 @@ export function Projects() {
           viewport={{ once: true, margin: "-100px" }}
           className='text-center mb-12'>
           <h2 className='text-4xl sm:text-5xl font-bold mb-4'>
-            <span className='text-gradient-primary'>Proyectos</span> Destacados
+            <span className='text-gradient-primary'>Proyecto</span> propio
           </h2>
           <p className='text-text-muted text-lg max-w-2xl mx-auto'>
-            Una selección de los proyectos más relevantes en los que he
-            trabajado.
+            Código mío y en marcha.
           </p>
-        </motion.div>
-
-        {/* Filter Tabs */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          viewport={{ once: true }}
-          className='flex flex-wrap justify-center gap-3 mb-12'>
-          {projectCategories.map((category) => (
-            <motion.button
-              key={category}
-              onClick={() => setActiveFilter(category)}
-              className={`px-5 py-2 rounded-full text-sm font-medium transition-all ${
-                activeFilter === category
-                  ? "bg-primary text-bg"
-                  : "bg-surface-2 text-text-muted hover:text-text hover:bg-surface"
-              }`}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}>
-              {category}
-            </motion.button>
-          ))}
         </motion.div>
 
         {/* Projects Grid */}
         <motion.div
           layout
-          className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'>
-          <AnimatePresence mode='popLayout'>
-            {filteredProjects.map((project, index) => (
+          className='max-w-xl mx-auto'>
+          <AnimatePresence>
+            {projects.map((project, index) => (
               <ProjectCard
                 key={project.id}
                 project={project}
@@ -84,17 +46,6 @@ export function Projects() {
           </AnimatePresence>
         </motion.div>
 
-        {/* Empty State */}
-        {filteredProjects.length === 0 && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className='text-center py-16'>
-            <p className='text-text-muted text-lg'>
-              No hay proyectos en esta categoría.
-            </p>
-          </motion.div>
-        )}
       </div>
 
       {/* Project Modal */}
@@ -126,7 +77,7 @@ function ProjectCard({
   const [isHovered, setIsHovered] = useState(false);
 
   // All cards have the same height for consistent grid
-  const cardHeight = "h-80";
+  const cardHeight = "h-56";
 
   return (
     <motion.article
@@ -221,18 +172,7 @@ interface ProjectModalProps {
 }
 
 function ProjectModal({ project, onClose }: ProjectModalProps) {
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const modalRef = useRef<HTMLDivElement>(null);
-
-  const nextImage = () => {
-    setCurrentImageIndex((prev) => (prev + 1) % project.images.length);
-  };
-
-  const prevImage = () => {
-    setCurrentImageIndex(
-      (prev) => (prev - 1 + project.images.length) % project.images.length
-    );
-  };
 
   return (
     <motion.div
@@ -258,47 +198,10 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
           <X size={24} />
         </button>
 
-        {/* Image Carousel */}
-        <div className='relative h-64 md:h-80 bg-surface overflow-hidden rounded-t-2xl'>
-          {/* Placeholder gradient */}
-          <div className='absolute inset-0 bg-gradient-to-br from-primary/10 via-surface to-silver/10' />
-
-          {project.images.length > 1 && (
-            <>
-              <button
-                onClick={prevImage}
-                className='absolute left-4 top-1/2 -translate-y-1/2 p-2 rounded-full bg-bg/50 backdrop-blur-sm hover:bg-bg/70 text-text transition-colors'
-                aria-label='Imagen anterior'>
-                <ChevronLeft size={24} />
-              </button>
-              <button
-                onClick={nextImage}
-                className='absolute right-4 top-1/2 -translate-y-1/2 p-2 rounded-full bg-bg/50 backdrop-blur-sm hover:bg-bg/70 text-text transition-colors'
-                aria-label='Siguiente imagen'>
-                <ChevronRight size={24} />
-              </button>
-
-              {/* Image indicators */}
-              <div className='absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2'>
-                {project.images.map((_, i) => (
-                  <button
-                    key={i}
-                    onClick={() => setCurrentImageIndex(i)}
-                    className={`w-2 h-2 rounded-full transition-colors ${
-                      i === currentImageIndex ? "bg-primary" : "bg-text/30"
-                    }`}
-                    aria-label={`Ir a imagen ${i + 1}`}
-                  />
-                ))}
-              </div>
-            </>
-          )}
-        </div>
-
         {/* Content */}
         <div className='p-6 md:p-8'>
           {/* Header */}
-          <div className='flex flex-wrap items-start justify-between gap-4 mb-6'>
+          <div className='flex flex-wrap items-start justify-between gap-4 mb-6 pr-12'>
             <div>
               <h3 className='text-2xl md:text-3xl font-bold text-text mb-2'>
                 {project.title}

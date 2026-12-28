@@ -22,12 +22,13 @@ export function Footer() {
 
           {/* Tagline */}
           <div className='flex items-center gap-1 text-text-muted text-sm'>
-            {footerContent.tagline.replace("❤️", "")}
+            {footerContent.tagline}
             <Heart size={14} className='text-primary fill-primary' />
           </div>
 
           {/* Social Links */}
           <div className='flex items-center gap-4'>
+            {contactContent.social.linkedin && (
             <motion.a
               href={contactContent.social.linkedin}
               target='_blank'
@@ -38,6 +39,7 @@ export function Footer() {
               aria-label='LinkedIn'>
               <Linkedin size={20} />
             </motion.a>
+            )}
             <motion.a
               href={contactContent.social.github}
               target='_blank'

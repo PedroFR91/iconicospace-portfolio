@@ -1,14 +1,11 @@
 import { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ChevronDown, Briefcase, GraduationCap, Rocket } from "lucide-react";
-import { type TimelineItem } from "../content";
-import { useContent } from "../context/ContentContext";
+import { timelineItems, type TimelineItem } from "../content";
 
 export function Timeline() {
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const prefersReducedMotion = useReducedMotion();
-  const { content } = useContent();
-  const timelineItems = content.timeline;
 
   const toggleExpand = (id: string) => {
     setExpandedId(expandedId === id ? null : id);
@@ -28,8 +25,7 @@ export function Timeline() {
             Mi <span className='text-gradient-primary'>Trayectoria</span>
           </h2>
           <p className='text-text-muted text-lg max-w-2xl mx-auto'>
-            Un recorrido por los proyectos y experiencias que han definido mi
-            carrera como desarrollador.
+            Desarrollo, docencia y calidad: lo que me ha traído a la seguridad.
           </p>
         </motion.div>
 

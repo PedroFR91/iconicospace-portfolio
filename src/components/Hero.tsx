@@ -1,13 +1,10 @@
 import { motion, useReducedMotion, AnimatePresence } from "framer-motion";
-import { satellites, projects, type Satellite } from "../content";
+import { heroContent, satellites, projects, type Satellite } from "../content";
 import { useState, useRef, useCallback } from "react";
-import { X, ExternalLink, Calendar, TrendingUp } from "lucide-react";
-import { useContent } from "../context/ContentContext";
+import { X, ExternalLink } from "lucide-react";
 
 export function Hero() {
   const prefersReducedMotion = useReducedMotion();
-  const { content } = useContent();
-  const heroContent = content.hero;
 
   return (
     <section
@@ -173,7 +170,7 @@ function OrbitSystem({ prefersReducedMotion }: OrbitSystemProps) {
     <>
       <div
         ref={containerRef}
-        className='relative w-[320px] h-[320px] sm:w-[400px] sm:h-[400px] lg:w-[500px] lg:h-[500px]'
+        className='relative [--k:0.85] sm:[--k:1] lg:[--k:1.25] w-[320px] h-[320px] sm:w-[400px] sm:h-[400px] lg:w-[500px] lg:h-[500px]'
         style={{ perspective: "1000px" }}>
         {/* Glow effects */}
         <div className='absolute inset-0 rounded-full bg-gradient-to-br from-primary/10 to-transparent blur-3xl' />
@@ -181,7 +178,8 @@ function OrbitSystem({ prefersReducedMotion }: OrbitSystemProps) {
 
         {/* Profile Image Center */}
         <motion.div
-          className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 sm:w-32 sm:h-32 lg:w-40 lg:h-40 rounded-full overflow-hidden border-4 border-primary/30 shadow-glow-primary z-20'
+          style={{ x: "-50%", y: "-50%" }}
+          className='absolute top-1/2 left-1/2 w-24 h-24 sm:w-32 sm:h-32 lg:w-40 lg:h-40 rounded-full overflow-hidden border-4 border-primary/30 shadow-glow-primary z-20'
           initial={{ scale: 0 }}
           animate={{ scale: 1 }}
           transition={{ delay: 0.5, type: "spring", stiffness: 200 }}
@@ -195,9 +193,9 @@ function OrbitSystem({ prefersReducedMotion }: OrbitSystemProps) {
         </motion.div>
 
         {/* Orbit path indicators */}
-        <div className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[180px] h-[180px] sm:w-[220px] sm:h-[220px] lg:w-[260px] lg:h-[260px] rounded-full border border-border/20' />
-        <div className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[260px] h-[260px] sm:w-[310px] sm:h-[310px] lg:w-[370px] lg:h-[370px] rounded-full border border-border/15' />
-        <div className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] h-[340px] sm:w-[400px] sm:h-[400px] lg:w-[480px] lg:h-[480px] rounded-full border border-border/10' />
+        <div className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[153px] h-[153px] sm:w-[180px] sm:h-[180px] lg:w-[225px] lg:h-[225px] rounded-full border border-border/20' />
+        <div className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[230px] h-[230px] sm:w-[270px] sm:h-[270px] lg:w-[338px] lg:h-[338px] rounded-full border border-border/15' />
+        <div className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[315px] h-[315px] sm:w-[370px] sm:h-[370px] lg:w-[463px] lg:h-[463px] rounded-full border border-border/10' />
 
         {/* Ring 1 - Inner - CSS Animation */}
         <div
@@ -310,20 +308,6 @@ function OrbitSystem({ prefersReducedMotion }: OrbitSystemProps) {
                 <p className='text-xs text-text-muted mb-2'>
                   {hoveredSkill.tooltip}
                 </p>
-                {/* Mini level bar */}
-                <div className='flex items-center gap-2'>
-                  <div className='flex-1 h-1.5 bg-surface-2 rounded-full overflow-hidden'>
-                    <motion.div
-                      className='h-full bg-gradient-to-r from-primary to-primary-hover rounded-full'
-                      initial={{ width: 0 }}
-                      animate={{ width: `${hoveredSkill.level}%` }}
-                      transition={{ duration: 0.3 }}
-                    />
-                  </div>
-                  <span className='text-xs font-semibold text-primary'>
-                    {hoveredSkill.level}%
-                  </span>
-                </div>
                 <p className='text-xs text-text-muted mt-2 text-center'>
                   Click para más detalles
                 </p>
@@ -338,7 +322,7 @@ function OrbitSystem({ prefersReducedMotion }: OrbitSystemProps) {
           animate={{ opacity: 1 }}
           transition={{ delay: 2 }}
           className='absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-text-muted whitespace-nowrap'>
-          Hover en skills • Click para detalles
+          Pulsa un icono para ver el detalle
         </motion.p>
       </div>
 
@@ -392,10 +376,10 @@ function SatelliteChip({
 
   return (
     <div
-      className='absolute'
+      className='absolute -translate-x-1/2 -translate-y-1/2'
       style={{
-        left: `${x}px`,
-        top: `${y}px`,
+        left: `calc(${x}px * var(--k))`,
+        top: `calc(${y}px * var(--k))`,
       }}>
       <motion.div
         className={counterRotationClass}
@@ -499,41 +483,6 @@ function SkillDetailModal({ skill, onClose }: SkillDetailModalProps) {
 
         {/* Content */}
         <div className='p-6 space-y-6 max-h-[60vh] overflow-y-auto'>
-          {/* Stats */}
-          <div className='grid grid-cols-2 gap-4'>
-            <div className='glass p-4 rounded-xl'>
-              <div className='flex items-center gap-2 text-text-muted mb-2'>
-                <TrendingUp size={16} />
-                <span className='text-sm'>Nivel de dominio</span>
-              </div>
-              <div className='flex items-center gap-3'>
-                <div className='flex-1 h-3 bg-surface-2 rounded-full overflow-hidden'>
-                  <motion.div
-                    className='h-full bg-gradient-to-r from-primary to-primary-hover rounded-full'
-                    initial={{ width: 0 }}
-                    animate={{ width: `${skill.level}%` }}
-                    transition={{ duration: 0.8, ease: "easeOut" }}
-                  />
-                </div>
-                <span className='text-xl font-bold text-primary'>
-                  {skill.level}%
-                </span>
-              </div>
-            </div>
-            <div className='glass p-4 rounded-xl'>
-              <div className='flex items-center gap-2 text-text-muted mb-2'>
-                <Calendar size={16} />
-                <span className='text-sm'>Experiencia</span>
-              </div>
-              <p className='text-xl font-bold text-silver'>
-                {skill.yearsExperience}{" "}
-                <span className='text-sm font-normal text-text-muted'>
-                  años
-                </span>
-              </p>
-            </div>
-          </div>
-
           {/* Description */}
           <div>
             <h4 className='text-sm font-semibold text-text-muted uppercase tracking-wider mb-2'>

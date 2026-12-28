@@ -6,34 +6,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- SEO -->
-    <title>iconicospace | Pedro - Full-Stack Developer & Tech Architect</title>
+    <title>Pedro · Desarrollo y seguridad de aplicaciones | iconicospace</title>
     <meta
       name="description"
-      content="iconicospace - El portfolio profesional de Pedro. Desarrollador Full-Stack especializado en React, Next.js, TypeScript, Node.js, AWS y soluciones de IA. Transformando ideas en productos digitales premium." />
-    <meta
-      name="keywords"
-      content="iconicospace, Pedro, Full-Stack Developer, React, Next.js, TypeScript, Node.js, AWS, Portfolio, Desarrollador Web, Spain" />
+      content="Desarrollador full-stack en Málaga especializándose en AppSec y DevSecOps. Encuentro el fallo, lo corrijo y lo explico." />
     <meta name="author" content="Pedro - iconicospace" />
 
     <!-- Open Graph -->
     <meta
       property="og:title"
-      content="iconicospace | Pedro - Full-Stack Developer" />
+      content="Pedro · Desarrollo y seguridad de aplicaciones" />
     <meta
       property="og:description"
-      content="iconicospace - Desarrollador Full-Stack especializado en crear productos digitales premium con React, Next.js, TypeScript y AWS." />
+      content="Desarrollador full-stack en Málaga especializándose en AppSec y DevSecOps. Encuentro el fallo, lo corrijo y lo explico." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://iconicospace.com" />
-    <meta property="og:image" content="https://iconicospace.com/og-image.png" />
 
     <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content="summary" />
     <meta
       name="twitter:title"
-      content="iconicospace | Pedro - Full-Stack Developer" />
+      content="Pedro · Desarrollo y seguridad de aplicaciones" />
     <meta
       name="twitter:description"
-      content="iconicospace - Desarrollador Full-Stack especializado en crear productos digitales premium." />
+      content="Desarrollador full-stack en Málaga especializándose en AppSec y DevSecOps. Encuentro el fallo, lo corrijo y lo explico." />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -46,6 +42,10 @@
     <meta name="theme-color" content="#0b0d10" />
   </head>
   <body>
+    <!-- Netlify solo detecta formularios que estén en el HTML estático -->
+    <form name="contact" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
+      <input name="name" /><input name="email" /><textarea name="message"></textarea><input name="bot-field" />
+    </form>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
