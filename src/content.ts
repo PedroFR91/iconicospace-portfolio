@@ -95,6 +95,46 @@ export const securityContent = {
   },
 };
 
+export interface DiaryEntry {
+  id: string;
+  date: string;
+  tools: string[];
+  title: string;
+  body: string[];
+  note?: string;
+}
+
+export const diaryContent = {
+  title: "Diario de aprendizaje",
+  intro:
+    "Mi camino hacia la seguridad de aplicaciones, en abierto. Cada entrada recoge una herramienta, lo que practiqué y lo que aprendí, con honestidad sobre mi nivel.",
+  entries: [
+    {
+      id: "idor-juice-shop",
+      date: "30 de diciembre de 2026",
+      tools: ["Kali Linux", "Docker", "Burp Suite", "OWASP Juice Shop"],
+      title: "Primer IDOR en un laboratorio: ver la cesta de otro usuario",
+      body: [
+        "Monté un laboratorio aislado con Kali Linux y Docker para practicar seguridad web sin tocar ningún sistema real. Dentro levanté OWASP Juice Shop, una tienda vulnerable a propósito.",
+        "Con Burp Suite intercepté la petición que devuelve mi cesta de la compra y vi que llevaba un número de identificación. Al cambiarlo por otro, el servidor me devolvió la cesta de un usuario distinto sin comprobar que fuera mía.",
+        "Es un fallo de control de acceso (IDOR), el primero del OWASP Top 10. Se corrige comprobando en el servidor que cada recurso pertenece a quien lo pide. Documenté los pasos, el impacto y la corrección como un hallazgo de informe.",
+      ],
+      note: "Práctica en un entorno vulnerable a propósito y en local. Nunca se prueban sistemas de terceros sin permiso por escrito.",
+    },
+    {
+      id: "cabeceras-tls",
+      date: "30 de diciembre de 2026",
+      tools: ["curl", "OpenSSL", "OWASP Secure Headers"],
+      title: "Revisión pasiva de cabeceras y TLS de mi propia web",
+      body: [
+        "Revisé la configuración de seguridad que esta web envía a cualquier navegador: cabeceras HTTP y versiones de TLS. Es una comprobación pasiva; solo se lee lo que el servidor publica, sin probar nada.",
+        "El resultado fue bueno: fuerza HTTPS, una política de contenido (CSP) estricta sin scripts en línea, protección contra clickjacking y TLS 1.2 y 1.3 con cifrado moderno. Anoté tres mejoras menores de endurecimiento.",
+        "Aprendí algo importante: una herramienta dio a entender que se admitía TLS antiguo, pero al mirarlo de cerca no era cierto, así que no lo incluí como fallo. En un informe solo se afirma lo que se puede demostrar.",
+      ],
+    },
+  ] as DiaryEntry[],
+};
+
 export interface TimelineItem {
   id: string;
   date: string;
@@ -201,6 +241,7 @@ export const contactContent = {
 export const navItems = [
   { id: "home", label: "Inicio", href: "#home" },
   { id: "security", label: "Seguridad", href: "#security" },
+  { id: "diary", label: "Diario", href: "#diary" },
   { id: "projects", label: "Proyectos", href: "#projects" },
   { id: "timeline", label: "Trayectoria", href: "#timeline" },
   { id: "cv", label: "CV", href: "/cv" },

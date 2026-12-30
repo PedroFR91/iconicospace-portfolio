@@ -3,6 +3,7 @@ import { Cv } from "./components/Cv";
 import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
 import { Security } from "./components/Security";
+import { Diary } from "./components/Diary";
 import { Timeline } from "./components/Timeline";
 import { Projects } from "./components/Projects";
 import { Contact } from "./components/Contact";
@@ -38,8 +39,10 @@ export default function App() {
         <WaveDivider variant='primary' />
         <Security />
         <WaveDivider variant='silver' flip />
-        <Projects />
+        <Diary />
         <WaveDivider variant='primary' />
+        <Projects />
+        <WaveDivider variant='silver' flip />
         <Timeline />
         <WaveDivider variant='silver' flip />
         <Contact />
